@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      GCP_PROJECT_ID: ${GCP_PROJECT_ID}
+      IDENTITY_PLATFORM_API_KEY: ${IDENTITY_PLATFORM_API_KEY}
+      GOOGLE_APPLICATION_CREDENTIALS: /app/credentials/service-account.json
+    volumes:
+      - ./credentials:/app/credentials:ro
+    restart: unless-stopped

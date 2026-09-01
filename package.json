@@ -1,0 +1,18 @@
+{
+  "name": "google-identity-platform-poc",
+  "version": "1.0.0",
+  "description": "Login/logout/profile APIs backed by Google Identity Platform",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "firebase-admin": "^12.3.1"
+  }
+}
