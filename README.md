@@ -2,9 +2,9 @@
 
 Minimal Node.js (v24) API with three endpoints backed by Google Identity Platform:
 
-- `POST /auth/login` — email/password login (Identity Toolkit REST API)
+- `POST /auth/login` — email/password login (Identity Toolkit REST API). The returned `idToken` carries a hardcoded `userType: "admin"` custom claim.
 - `POST /auth/logout` — revokes the user's refresh tokens (Firebase Admin SDK)
-- `GET /auth/profile` — returns the authenticated user's profile
+- `GET /auth/profile` — returns the authenticated user's profile, including `userType`
 
 ## 1. Google Cloud setup
 
@@ -46,6 +46,12 @@ curl http://localhost:3000/auth/profile \
 curl -X POST http://localhost:3000/auth/logout \
   -H "Authorization: Bearer <idToken>"
 ```
+
+## `userType` claim
+
+Every successful login is hardcoded to grant `userType: "admin"` as a custom claim on the user, embedded directly in the returned `idToken`. The client can decode the JWT itself (no API call needed) to read it — e.g. with `jwt-decode` — or read it back from `GET /auth/profile`.
+
+Implementation note: `setCustomUserClaims` only affects tokens minted *after* it runs, but the `idToken` from `signInWithPassword` is already minted. So `login` (`src/controllers/authController.js`) sets the claim, mints a custom token carrying it, and immediately exchanges that custom token for a fresh `idToken` (via the Identity Toolkit REST API's `accounts:signInWithCustomToken`) — that's the token actually returned to the client.
 
 ## Notes
 

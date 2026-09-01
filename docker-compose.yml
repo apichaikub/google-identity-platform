@@ -10,4 +10,6 @@ services:
       GOOGLE_APPLICATION_CREDENTIALS: /app/credentials/service-account.json
     volumes:
       - ./credentials:/app/credentials:ro
+      - ./src:/app/src
+      - ./nodemon.json:/app/nodemon.json:ro
     restart: unless-stopped
